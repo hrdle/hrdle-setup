@@ -38,6 +38,7 @@ export type ToHost =
   | { type: 'hrdle:settings-get' }
   | { type: 'hrdle:settings-put'; patch: SettingsPatch }
   | { type: 'hrdle:stt-preview' }
+  | { type: 'hrdle:even-agent' }
 
 /** What the host answers. */
 export type FromHost =
@@ -47,6 +48,7 @@ export type FromHost =
   | { type: 'hrdle:connect-result'; ok: boolean; server?: ServerSummary; error?: string }
   | { type: 'hrdle:settings'; view?: GlassesSettingsView; error?: string }
   | { type: 'hrdle:stt-preview-result'; preview?: SttRequestPreview; error?: string }
+  | { type: 'hrdle:even-agent-result'; url?: string; token?: string; error?: string }
 
 export interface ServerSummary {
   version: string
@@ -305,4 +307,15 @@ export async function getSttPreviewViaHost(): Promise<SttRequestPreview> {
   if (!answer) throw new Error('the app did not answer')
   if (answer.error || !answer.preview) throw new Error(answer.error || 'no preview returned')
   return answer.preview
+}
+
+/**
+ * What to type into Even AI's custom agent settings, asked through the host.
+ * Null when there is nothing to show: an app or a server from before the
+ * agent existed does not answer this, and the screen then leaves it out.
+ */
+export async function getEvenAgentViaHost(): Promise<{ url: string; token: string } | null> {
+  const answer = await ask({ type: 'hrdle:even-agent' }, 'hrdle:even-agent-result', 15_000)
+  if (!answer?.url || !answer.token) return null
+  return { url: answer.url, token: answer.token }
 }

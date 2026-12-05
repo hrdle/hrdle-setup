@@ -15,6 +15,7 @@ import {
   connectToHost,
   connectViaHost,
   getSettingsViaHost,
+  getEvenAgentViaHost,
   getSttPreviewViaHost,
   hasHost,
   hostApp,
@@ -27,6 +28,7 @@ import { wireSettingsPanel } from './settings-ui.ts'
 import {
   DEFAULT_PORT,
   type StepId,
+  cmd,
   getLang,
   parseStep,
   setEmbedded,
@@ -173,7 +175,15 @@ function render(): void {
     })
   }
 
-  for (const button of app.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+  wireCopy(app)
+
+  if (step === 'connect') wireConnect()
+  if (step === 'done') wireDone()
+  if (step === 'groq') wireGroq()
+}
+
+function wireCopy(root: ParentNode): void {
+  for (const button of root.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
     button.addEventListener('click', () => {
       const text = button.parentElement?.querySelector('[data-cmd]')?.textContent?.trim() || ''
       if (!text) return
@@ -190,10 +200,6 @@ function render(): void {
         })
     })
   }
-
-  if (step === 'connect') wireConnect()
-  if (step === 'done') wireDone()
-  if (step === 'groq') wireGroq()
 }
 
 function wireGroq(): void {
@@ -286,6 +292,7 @@ function wireConnect(): void {
 function wireDone(): void {
   paintServer()
   void handOverPendingKey()
+  void paintEvenAgent()
   void wireSettingsPanel({
     get: getSettingsViaHost,
     put: putSettingsViaHost,
@@ -298,6 +305,23 @@ function wireDone(): void {
     summary = null
     goTo('connect')
   })
+}
+
+function escapeHtml(text: string): string {
+  return text.replace(/[&<>"']/g, (ch) => `&#${ch.charCodeAt(0)};`)
+}
+
+/** Even AI's custom agent: the URL and token to copy into the Even app. */
+async function paintEvenAgent(): Promise<void> {
+  const info = await getEvenAgentViaHost()
+  const card = app?.querySelector<HTMLDivElement>('#wiz-agent')
+  if (!info || !card) return
+  const url = card.querySelector('#wiz-agent-url')
+  const token = card.querySelector('#wiz-agent-token')
+  if (url) url.innerHTML = cmd(escapeHtml(info.url))
+  if (token) token.innerHTML = cmd(escapeHtml(info.token))
+  wireCopy(card)
+  card.hidden = false
 }
 
 /**
