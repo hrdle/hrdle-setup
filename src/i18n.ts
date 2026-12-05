@@ -259,6 +259,11 @@ const EN: Table = {
   'done.sessions': 'Sessions',
   'done.usage': 'API usage',
   'done.app': 'Glasses app',
+  'done.agentTitle': 'Even AI custom agent',
+  'done.agent':
+    "To talk to the main from Even AI, enter these under the agent configuration in the Even app. What you say goes to the main, and its reply comes back to the glasses.",
+  'done.agentUrl': 'URL',
+  'done.agentToken': "Token (keep it to yourself; a new one can be made on Hrdle's settings screen)",
   'done.launchTitle': 'Launch it on the glasses',
   'done.launch':
     'Open {product} from the G2 app menu. Swipe to move between sessions, tap to select, double tap to go back.',
@@ -574,6 +579,11 @@ const JA: Table = {
   'done.sessions': 'セッション',
   'done.usage': 'API 使用量',
   'done.app': 'グラスアプリ',
+  'done.agentTitle': 'Even AI カスタムエージェント',
+  'done.agent':
+    'Even AI からメインに話しかけるには、Even アプリのエージェント設定にこの2つを入力します。話しかけた内容はメインに届き、メインの返答がグラスに返ります。',
+  'done.agentUrl': 'URL',
+  'done.agentToken': 'トークン（人に見せないでください。Hrdle の設定画面で作り直せます）',
   'done.launchTitle': 'グラスで起動する',
   'done.launch':
     'G2 のアプリメニューから {product} を開きます。スワイプでセッションを移動、タップで選択、ダブルタップで戻ります。',

@@ -78,7 +78,7 @@ export function parseStep(value: string | null): StepId {
 
 // ── Markup helpers ──
 
-function cmd(text: string): string {
+export function cmd(text: string): string {
   return `<div class="wiz-cmd"><span data-cmd>${text}</span><button type="button" data-copy>${t('cmd.copy')}</button></div>`
 }
 
@@ -530,6 +530,14 @@ function screenHtml(id: StepId): { title: string; html: string } {
           <div class="wiz-card">
             <h3>${t('done.launchTitle')}</h3>
             <p>${t('done.launch', { product })}</p>
+          </div>
+          <div class="wiz-card" id="wiz-agent" hidden>
+            <h3>${t('done.agentTitle')}</h3>
+            <p class="wiz-note">${t('done.agent')}</p>
+            <p class="wiz-note">${t('done.agentUrl')}</p>
+            <div id="wiz-agent-url"></div>
+            <p class="wiz-note">${t('done.agentToken')}</p>
+            <div id="wiz-agent-token"></div>
           </div>
           ${settingsPanelHtml()}
           <button type="button" class="wiz-ghost wiz-wide" id="wiz-disconnect">${t('done.disconnect')}</button>
