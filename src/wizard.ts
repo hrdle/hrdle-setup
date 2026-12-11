@@ -220,13 +220,13 @@ function node(
  * Drawn rather than described because it is the part people do not expect: the
  * agents are not each in their own box reporting upward, they are side by side
  * inside one thing, and that is what makes one able to drive another. A
- * paragraph saying so reads as a feature list; a frame around four names reads
+ * paragraph saying so reads as a feature list; a frame around the names reads
  * as an arrangement.
  */
 function agentsInside(): string {
-  const names = ['Claude Code', 'Codex', 'Grok', 'Kimi', 'opencode']
+  const names = ['Claude Code', 'Codex', 'Grok', 'OpenCode', 'pi', 'Hermes']
   return `<div class="net-inner">
-    <div class="net-inner-top">${t('how.herdr')}</div>
+    <div class="net-inner-top">${t('how.rex')}</div>
     <div class="net-agents">${names.map((n, i) => `<span class="a${i}">${n}</span>`).join('')}</div>
     <div class="net-handoff"><span class="net-dart"></span><em>${t('how.handoff')}</em></div>
   </div>`
@@ -292,8 +292,8 @@ function screenHtml(id: StepId): { title: string; html: string } {
               <p>${t('intro.rivalCmux')}</p>
             </div>
             <div class="wiz-sub">
-              <h4>${t('intro.rivalHerdrTitle')}</h4>
-              <p>${t('intro.rivalHerdr', { product })}</p>
+              <h4>${t('intro.rivalRexTitle')}</h4>
+              <p>${t('intro.rivalRex', { product })}</p>
               <div class="wiz-col">
                 <h5>${t('intro.nameTitle')}</h5>
                 <p>${t('intro.name', { product })}</p>
@@ -477,7 +477,7 @@ function screenHtml(id: StepId): { title: string; html: string } {
           ${cmd(INSTALL_CMD)}
           <div class="wiz-card">
             <h3>${t('install.whatTitle')}</h3>
-            <p>${t('install.what', { binary, herdr: link('https://herdr.dev/', 'herdr') })}</p>
+            <p>${t('install.what', { binary, rex: link('https://www.superlogical.com/rex/', 'Rex') })}</p>
             <p class="wiz-note">${t('install.sudoNote', { binary })}</p>
           </div>
           <div class="wiz-card">
@@ -684,6 +684,7 @@ const CSS = `
   .net-agents .a2 { animation-delay:2.2s }
   .net-agents .a3 { animation-delay:3.3s }
   .net-agents .a4 { animation-delay:4.4s }
+  .net-agents .a5 { animation-delay:5.5s }
   @keyframes net-agent {
     0%, 9%, 100%  { border-color:#333; color:#ddd; background:#1e1e1e; }
     3%            { border-color:#c9272e; color:#fff; background:#2a1416; }
