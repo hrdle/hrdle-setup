@@ -154,7 +154,8 @@ function glassesScreen(): string {
  * One green panel, seven lines: the wearer's words prefixed '$ ', the agent's
  * plain, tool calls in brackets, newest line at the bottom. That is the whole
  * vocabulary the hardware has, so that is the whole vocabulary the demo gets.
- * Every line is quoted from a real session.
+ * The words are quoted from a real session; the commands are the ones the
+ * agent issues on Rex, which that session predates.
  */
 function talkDemo(): string {
   return `<div class="demo" tabindex="0">
@@ -187,7 +188,7 @@ function talkDemo(): string {
         <span class="ft2">tap:send&nbsp;&nbsp;dbl:cancel</span>
       </div></div>
     </div>
-    <div class="g2link"><span class="wire"></span><em>herdr</em><span class="pkt down"></span><span class="pkt up"></span></div>
+    <div class="g2link"><span class="wire"></span><em>Rex</em><span class="pkt down"></span><span class="pkt up"></span></div>
     <div class="g2log g2log-codex">
       <div class="g2log-head"><span>${t('demo.head2')}</span><span>16:04</span></div>
       <div class="g2log-body">
@@ -633,7 +634,7 @@ const CSS = `
   .net { margin:4px 0 18px; display:flex; flex-direction:column; align-items:stretch; }
   .net-node { background:#121212; border:1px solid #333; border-radius:12px; padding:14px 16px; }
   .net-head { display:flex; align-items:center; gap:13px; }
-  /* herdr, drawn inside the machine rather than named beside it — the agents
+  /* Rex, drawn inside the machine rather than named beside it — the agents
      sitting side by side in one frame is the thing that explains why one can
      drive another. */
   .net-inner { margin-top:12px; border:1px dashed #4a4a4a; border-radius:9px; padding:10px 11px; }
@@ -778,7 +779,7 @@ const CSS = `
   @keyframes ln5 { 0%,58% { opacity:0 } 59%,92% { opacity:1 } 96%,100% { opacity:0 } }
   @keyframes ln6 { 0%,64% { opacity:0 } 65%,92% { opacity:1 } 96%,100% { opacity:0 } }
   @keyframes ln7 { 0%,72.5% { opacity:0 } 73.5%,92% { opacity:1 } 96%,100% { opacity:0 } }
-  /* The hop between sessions runs over herdr: one wire, a packet down for the
+  /* The hop between sessions runs over Rex: one wire, a packet down for the
      ask, the same wire carrying the answer back up. */
   .g2link { position:relative; height:26px; }
   .g2link .wire { position:absolute; left:50%; top:0; bottom:0; width:2px; margin-left:-1px;
@@ -793,7 +794,7 @@ const CSS = `
   .g2link .up { animation-name:pup }
   @keyframes pdown { 0%,35% { top:0; opacity:0 } 36.5% { opacity:1 } 38.5%,100% { top:20px; opacity:0 } }
   @keyframes pup { 0%,48% { top:20px; opacity:0 } 49% { opacity:1 } 51.5%,100% { top:0; opacity:0 } }
-  /* The glasses' own voice-input screen, drawn over kimi's panel at the start:
+  /* The glasses' own voice-input screen, drawn over claude's panel at the start:
      recording, transcribing, confirm — then the panel returns to the session. */
   .g2log-head { position:relative; }
   .g2log-head .hdx { position:absolute; left:9px; top:3px; background:#050805; opacity:0;
@@ -820,8 +821,9 @@ const CSS = `
   .g2log-foot .ft0 { animation-name:ph0 }
   .g2log-foot .ft1 { animation-name:ph1 }
   .g2log-foot .ft2 { animation-name:ph2 }
-  /* The second panel is codex's own session. It fades in when kimi starts the
-     agent, and the words kimi sent arrive in it as a '$ ' line — on the
+  /* The second panel is codex's own block. It fades in while codex starts in
+     the split, and the words claude sent arrive in it as a '$ ' line once
+     Enter goes in — on the
      glasses, another agent's instructions read as your own input. */
   .g2log-codex { opacity:0; animation:cshow 24s linear infinite }
   @keyframes cshow { 0%,29% { opacity:0 } 30.5%,92% { opacity:1 } 96%,100% { opacity:0 } }
