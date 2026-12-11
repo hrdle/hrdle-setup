@@ -63,9 +63,6 @@ const EN: Table = {
   'intro.title': 'Your agents, even away from the desk',
   'intro.lead':
     'You are no longer in front of the PC.<br>And still, the work moves on.',
-  'intro.nameTitle': 'Where the name comes from',
-  'intro.name':
-    '{product} = <strong>herdr</strong> + <strong>handle</strong>. A handle, held from the G2, for the thing that herds your sessions. The hurdle of getting started is in the name too.',
   'demo.head': 'tax-flow — claude',
   'demo.head2': 'tax-flow — codex',
   'demo.session': 'tax-flow',
@@ -383,9 +380,6 @@ const JA: Table = {
   'intro.title': '机を離れても、エージェントに届く',
   'intro.lead':
     'パソコンの前に、あなたはもういない。<br>それでも、仕事は進んでいる。',
-  'intro.nameTitle': '名前の由来',
-  'intro.name':
-    '{product} = herdr + handle です。セッションを束ねる herdr を、G2 から握るハンドル、という名前です。導入にハードル(hurdle)があることも、由来のひとつです。',
   'demo.head': '税金の行方 — claude',
   'demo.head2': '税金の行方 — codex',
   'demo.session': '税金の行方',

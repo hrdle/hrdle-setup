@@ -295,10 +295,6 @@ function screenHtml(id: StepId): { title: string; html: string } {
             <div class="wiz-sub">
               <h4>${t('intro.rivalRexTitle')}</h4>
               <p>${t('intro.rivalRex', { product })}</p>
-              <div class="wiz-col">
-                <h5>${t('intro.nameTitle')}</h5>
-                <p>${t('intro.name', { product })}</p>
-              </div>
             </div>
           </div>
           <p class="wiz-note">${t('intro.time')}</p>
@@ -607,11 +603,6 @@ const CSS = `
   .wiz-sub { background:#0d0d0d; border:1px solid #232323; border-radius:9px;
              padding:11px 12px; margin-top:10px; }
   .wiz-sub h4 { font-size:12.5px; color:#ddd; font-weight:600; margin:0 0 6px; }
-  /* A column-style aside inside a nested item. */
-  .wiz-col { border-left:2px solid #5a2226; background:#141010; border-radius:0 8px 8px 0;
-             padding:9px 11px; margin-top:10px; }
-  .wiz-col h5 { font-size:11px; color:#ff8a8f; font-weight:600; margin:0 0 4px; }
-  .wiz-col p { font-size:12px; color:#999; line-height:1.6; margin:0; }
   .wiz-note { font-size:12px; color:#888; line-height:1.6; margin:8px 0 0; }
   .wiz-warn { border-color:#5a2226; background:#180c0d; }
   .wiz-warn h3 { color:#ff8a8f; }
