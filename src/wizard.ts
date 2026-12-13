@@ -532,15 +532,23 @@ function screenHtml(id: StepId): { title: string; html: string } {
             <h3>${t('done.agentTitle')}</h3>
             <p class="wiz-note">${t('done.agent', { product })}</p>
             <ol class="wiz-steps">
-              <li>${t('done.agentStep1')}</li>
-              <li>${t('done.agentStep2')}</li>
+              <li>${t('done.agentStep1')}
+                <img class="wiz-shot" src="/shots/even-agent-1.png" alt="" width="600" height="399" loading="lazy">
+                <img class="wiz-shot" src="/shots/even-agent-2.png" alt="" width="600" height="394" loading="lazy">
+              </li>
+              <li>${t('done.agentStep2')}
+                <img class="wiz-shot" src="/shots/even-agent-3.png" alt="" width="600" height="399" loading="lazy">
+              </li>
               <li>${t('done.agentStep3', { product })}
                 <p class="wiz-note">${t('done.agentUrl')}</p>
                 <div id="wiz-agent-url"></div>
                 <p class="wiz-note">${t('done.agentToken')}</p>
                 <div id="wiz-agent-token"></div>
+                <img class="wiz-shot" src="/shots/even-agent-4.png" alt="" width="600" height="545" loading="lazy">
               </li>
-              <li>${t('done.agentStep4')}</li>
+              <li>${t('done.agentStep4')}
+                <img class="wiz-shot" src="/shots/even-agent-5.png" alt="" width="600" height="372" loading="lazy">
+              </li>
             </ol>
             <p class="wiz-note">${t('done.agentSwitchBack')}</p>
           </div>
@@ -622,6 +630,7 @@ const CSS = `
   .wiz-steps > li { counter-increment:step; position:relative; padding-left:26px; margin-bottom:10px; }
   .wiz-steps > li:last-child { margin-bottom:0; }
   .wiz-steps > li > .wiz-note:first-of-type { margin-top:8px; }
+  .wiz-shot { display:block; width:100%; max-width:300px; height:auto; margin-top:8px; border-radius:10px; border:1px solid #232323; }
   .wiz-steps > li::before { content:counter(step); position:absolute; left:0; top:1px; width:18px; height:18px;
                             border-radius:50%; background:#2a1416; color:#e0353c; font-size:11px; line-height:18px; text-align:center; }
   .wiz-cmd { position:relative; background:#0d0d0d; border:1px solid #232323; border-radius:8px;
