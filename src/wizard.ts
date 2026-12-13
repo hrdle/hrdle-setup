@@ -530,11 +530,19 @@ function screenHtml(id: StepId): { title: string; html: string } {
           </div>
           <div class="wiz-card" id="wiz-agent" hidden>
             <h3>${t('done.agentTitle')}</h3>
-            <p class="wiz-note">${t('done.agent')}</p>
-            <p class="wiz-note">${t('done.agentUrl')}</p>
-            <div id="wiz-agent-url"></div>
-            <p class="wiz-note">${t('done.agentToken')}</p>
-            <div id="wiz-agent-token"></div>
+            <p class="wiz-note">${t('done.agent', { product })}</p>
+            <ol class="wiz-steps">
+              <li>${t('done.agentStep1')}</li>
+              <li>${t('done.agentStep2')}</li>
+              <li>${t('done.agentStep3', { product })}
+                <p class="wiz-note">${t('done.agentUrl')}</p>
+                <div id="wiz-agent-url"></div>
+                <p class="wiz-note">${t('done.agentToken')}</p>
+                <div id="wiz-agent-token"></div>
+              </li>
+              <li>${t('done.agentStep4')}</li>
+            </ol>
+            <p class="wiz-note">${t('done.agentSwitchBack')}</p>
           </div>
           ${settingsPanelHtml()}
           <button type="button" class="wiz-ghost wiz-wide" id="wiz-disconnect">${t('done.disconnect')}</button>
@@ -610,6 +618,12 @@ const CSS = `
   .wiz-points li { display:flex; gap:9px; margin-bottom:8px; }
   .wiz-points li:last-child { margin-bottom:0; }
   .wiz-points li::before { content:'\\25C6'; color:#e0353c; font-size:11px; line-height:1.5; }
+  .wiz-steps { counter-reset:step; list-style:none; padding:0; margin:10px 0; font-size:13px; color:#ccc; line-height:1.6; }
+  .wiz-steps > li { counter-increment:step; position:relative; padding-left:26px; margin-bottom:10px; }
+  .wiz-steps > li:last-child { margin-bottom:0; }
+  .wiz-steps > li > .wiz-note:first-of-type { margin-top:8px; }
+  .wiz-steps > li::before { content:counter(step); position:absolute; left:0; top:1px; width:18px; height:18px;
+                            border-radius:50%; background:#2a1416; color:#e0353c; font-size:11px; line-height:18px; text-align:center; }
   .wiz-cmd { position:relative; background:#0d0d0d; border:1px solid #232323; border-radius:8px;
              padding:11px 66px 11px 11px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace;
              font-size:12px; color:#ff9d9d; word-break:break-all; line-height:1.6; margin:8px 0; }
