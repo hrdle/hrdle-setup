@@ -258,9 +258,15 @@ const EN: Table = {
   'done.app': 'Glasses app',
   'done.agentTitle': 'Even AI custom agent',
   'done.agent':
-    "To talk to the main from Even AI, enter these under the agent configuration in the Even app. What you say goes to the main, and its reply comes back to the glasses.",
+    'Add {product} to Even AI as a custom agent, and what you say to Even AI goes to the main, whose reply comes back to the glasses.',
+  'done.agentStep1': 'In the Even app, open Settings (the gear tab), then Even AI, then the agent settings.',
+  'done.agentStep2': 'Under adding an agent, tap the + beside the custom agent.',
+  'done.agentStep3': 'Give it any name, paste the two values below into URL and Token, and save.',
   'done.agentUrl': 'URL',
   'done.agentToken': "Token (keep it to yourself; a new one can be made on Hrdle's settings screen)",
+  'done.agentStep4': 'Back in the agent list, choose it so that it is the one in use.',
+  'done.agentSwitchBack':
+    "While it is in use, Even AI cannot use the glasses' own features, as the Even app says on that screen. Choose Even Agent again when you want them back.",
   'done.launchTitle': 'Launch it on the glasses',
   'done.launch':
     'Open {product} from the G2 app menu. Swipe to move between sessions, tap to select, double tap to go back.',
@@ -575,9 +581,15 @@ const JA: Table = {
   'done.app': 'グラスアプリ',
   'done.agentTitle': 'Even AI カスタムエージェント',
   'done.agent':
-    'Even AI からメインに話しかけるには、Even アプリのエージェント設定にこの2つを入力します。話しかけた内容はメインに届き、メインの返答がグラスに返ります。',
+    '{product} を Even AI のカスタムエージェントとして追加すると、Even AI に話しかけた内容がメインに届き、メインの返答がグラスに返ります。',
+  'done.agentStep1': 'Even アプリの「設定」（歯車のタブ）から「Even AI」を開き、「一般」の「エージェント設定」を開きます。',
+  'done.agentStep2': '「エージェントを追加」の「カスタムエージェント」の ＋ をタップします。',
+  'done.agentStep3': 'エージェント名は自由です（例: {product}）。「URL」と「Token」に下の2つを貼り付けて「保存」します。',
   'done.agentUrl': 'URL',
   'done.agentToken': 'トークン（人に見せないでください。Hrdle の設定画面で作り直せます）',
+  'done.agentStep4': '「エージェント設定」の一覧でそのエージェントを選び、「使用中」になっていることを確かめます。',
+  'done.agentSwitchBack':
+    '使用中のあいだ、Even AI はグラスの標準機能を使えません（Even アプリの同じ画面にもそう書かれています）。標準機能を使うときは「Even Agent」に切り替えてください。',
   'done.launchTitle': 'グラスで起動する',
   'done.launch':
     'G2 のアプリメニューから {product} を開きます。スワイプでセッションを移動、タップで選択、ダブルタップで戻ります。',
