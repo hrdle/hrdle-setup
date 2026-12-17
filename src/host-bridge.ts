@@ -74,6 +74,9 @@ export interface AppSummary {
   commit: string
 }
 
+/** Groq, an endpoint of the person's own, or the engine installed on the server (Haas). */
+export type SttProvider = 'groq' | 'custom' | 'local'
+
 export interface SettingsPatch {
   groqApiKey?: string | null
   sttLang?: string | null
@@ -82,7 +85,7 @@ export interface SettingsPatch {
   screenOffSeconds?: number | null
   sttEndpointUrl?: string | null
   sttEndpointModel?: string | null
-  sttProvider?: 'groq' | 'custom' | null
+  sttProvider?: SttProvider | null
   sttFallback?: 'on' | 'off' | null
 }
 
@@ -133,7 +136,9 @@ export interface GlassesSettingsView {
     url: string | null
     model: string | null
     /** Which transcriber speech goes to first. */
-    provider: 'groq' | 'custom'
+    provider: SttProvider
+    /** What can be chosen. Absent from a server older than the local engine. */
+    providers?: SttProvider[]
     providerSource: 'setting' | 'default'
     /** Whether the other transcriber is the escape when the chosen one fails. */
     fallback: boolean
