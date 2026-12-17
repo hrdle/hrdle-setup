@@ -97,7 +97,7 @@ const EN: Table = {
     'You ask an agent from the glasses.<br>That agent hands it to another.<br>All of it, visible in the panes.',
   'intro.whatTitle': 'What it is, concretely',
   'intro.what':
-    '{product} runs your coding agents — Claude Code, Codex, Grok, OpenCode, pi, Hermes — on a machine of yours, and puts the controls on your phone and on the G2. Only Claude Code is tested; the others are supported but untested.',
+    '{product} runs your coding agents — Claude Code, Codex, Grok, OpenCode, pi, Hermes, Sakana Code, Antigravity CLI — on a machine of yours, and puts the controls on your phone and on the G2. Only Claude Code is tested; the others are supported but untested.',
   'intro.net.machine': 'A machine · awake 24/7',
   'intro.net.machineDesc': 'the {product} server, and Rex underneath it',
   'how.rex': 'Rex — every session lives in one',
@@ -169,7 +169,9 @@ const EN: Table = {
   'agent.signIn':
     'An agent that has never been signed in shows a login screen when it starts — and a login screen is not something you want to meet through the glasses.',
   'agent.others':
-    'Codex, Grok Build, OpenCode, pi and Hermes are supported too, but untested, and you can add them later. One is enough to finish this setup.',
+    'Codex, Grok Build, OpenCode, pi, Hermes, Sakana Code and Antigravity CLI are supported too, but untested, and you can add them later. One is enough to finish this setup.',
+  'agent.shell':
+    'An agent that is not listed can run as well. Choose <b>None (shell only)</b> as the agent when you create a session, then start it yourself in the terminal. The chat view is only for the agents listed here.',
 
   'tailscale.title': 'Put that machine on Tailscale',
   'tailscale.lead':
@@ -185,9 +187,14 @@ const EN: Table = {
     '{link} — sign in with any account you like; you will use the same one on this phone later.',
   'tailscale.downloadsLabel': 'Tailscale downloads',
 
-  'groq.title': 'A key for the voice input',
+  'groq.title': 'Choose what turns your voice into text',
   'groq.lead':
-    'Talking to the glasses is the main way to drive this. You say what you want, it becomes text, and the agent gets it as a prompt — which needs a transcription key. Groq has a rate-limited free tier, and setup takes about two minutes.',
+    'Talking to the glasses is the main way to drive this. You say what you want, it becomes text, and the agent gets it as a prompt. Choose what does the writing; you can change it later.',
+  'groq.chooseTitle': 'Groq or Haas',
+  'groq.choice1':
+    '<b>Groq</b> — for most people. Any language, with the server on Linux or a Mac. It is a cloud service and needs a key: follow the steps below, about two minutes.',
+  'groq.choice2':
+    '<b>Haas</b> — only if Japanese is all you speak to it and the server is Linux. It runs on your server and needs no key. It is installed from {product} itself, so press Next now; the last screen says how.',
   'groq.whyTitle': 'Why not the ring',
   'groq.why':
     'Choosing between two answers with a thumb is fine when the agent has offered two answers. Most of the time what you want to say is a sentence, and speaking it is faster than any control on a pair of glasses could be.',
@@ -213,8 +220,17 @@ const EN: Table = {
     'You paste it after connecting, on the last screen of this setup. Keep this tab open, or save the key in a password manager you can access from your phone.',
   'groq.privacyTitle': 'Where your voice goes',
   'groq.privacy':
-    'The glasses send raw audio to your server. Your server then sends the audio and API key to Groq and receives the transcript; nobody who built {product} is in that path. Groq documents its retention and Zero Data Retention options in {dataPolicy}. If you would rather not send audio to Groq, skip this step: everything else works without voice input.',
+    'The glasses send raw audio to your server. With Groq, your server sends the audio and API key on to Groq and receives the transcript; nobody who built {product} is in that path. Groq documents its retention and Zero Data Retention options in {dataPolicy}. With Haas, the audio stays on your server. A transcription server of your own works too, set on the last screen once you are connected. You can also leave voice input out: everything else works without it.',
   'groq.dataPolicy': 'Your Data in GroqCloud',
+  'haas.title': 'If you chose Haas',
+  'haas.step1':
+    'Open {product} in a browser on a device in your tailnet. <code>{binary} address</code> prints the URL.',
+  'haas.step2':
+    'In Settings, under <b>Voice input</b>, press <b>Install</b>. It downloads 359 MB and uses about 600 MB of memory while in use.',
+  'haas.step3':
+    'When it has finished, choose <b>Haas</b> for <b>Transcription</b>.',
+  'haas.note':
+    'What you say to the glasses goes through it too. The app\'s last screen will still say that no Groq key is set; leave it that way, and leave the language on Japanese.',
   'install.title': 'Install {product}',
   'install.lead':
     'One command. Leave that terminal open when it finishes, or save the short address it prints. You will enter that address in the phone app at the end of setup.',
@@ -420,7 +436,7 @@ const JA: Table = {
     'グラスから、エージェントに頼む。<br>そのエージェントが、別のエージェントに渡す。<br>その全部が、ペインの上に見えている。',
   'intro.whatTitle': '具体的には',
   'intro.what':
-    '{product} は Claude Code、Codex、Grok、OpenCode、pi、Hermes といったコーディングエージェントをあなたのマシンで動かし、スマホと G2 から操作できるようにします。検証しているのは Claude Code だけで、ほかは対応していますが未検証です。',
+    '{product} は Claude Code、Codex、Grok、OpenCode、pi、Hermes、Sakana Code、Antigravity CLI といったコーディングエージェントをあなたのマシンで動かし、スマホと G2 から操作できるようにします。検証しているのは Claude Code だけで、ほかは対応していますが未検証です。',
   'intro.net.machine': 'マシン · 24時間起動',
   'intro.net.machineDesc': '{product} サーバーと、その下の Rex',
   'how.rex': 'Rex — すべてのセッションはこの中',
@@ -492,7 +508,9 @@ const JA: Table = {
   'agent.signIn':
     '一度もサインインしていないエージェントは、起動するとログイン画面を出します。ログイン画面はグラス越しに出会いたいものではありません。',
   'agent.others':
-    'Codex、Grok Build、OpenCode、pi、Hermes にも対応しています（未検証）。後から追加できるので、このセットアップを終えるには1つあれば足ります。',
+    'Codex、Grok Build、OpenCode、pi、Hermes、Sakana Code、Antigravity CLI にも対応しています（未検証）。後から追加できるので、このセットアップを終えるには1つあれば足ります。',
+  'agent.shell':
+    'ここに無いエージェントも動かせます。セッションを作るときにエージェントで<b>「なし（シェルだけ）」</b>を選び、ターミナルで自分で起動してください。チャット表示が使えるのは、ここに挙げたエージェントだけです。',
 
   'tailscale.title': 'マシンを Tailscale につなぐ',
   'tailscale.lead':
@@ -508,9 +526,14 @@ const JA: Table = {
     '{link} — アカウントは何でも構いませんが、後でこのスマホでも同じものを使います。',
   'tailscale.downloadsLabel': 'Tailscale のダウンロード',
 
-  'groq.title': '音声入力のためのキー',
+  'groq.title': '声を文字にする方法を選ぶ',
   'groq.lead':
-    'このツールを動かす主な手段はグラスに話しかけることです。話した内容が文字になり、エージェントへのプロンプトとして届きます。そのために音声認識のキーが要ります。Groq には利用上限付きの無料枠があり、設定は2分ほどで終わります。',
+    'このツールを動かす主な手段はグラスに話しかけることです。話した内容が文字になり、エージェントへのプロンプトとして届きます。文字にする方法をここで選びます。後から変えられます。',
+  'groq.chooseTitle': 'Haas か Groq か',
+  'groq.choice1':
+    '<b>Haas</b> — 話すのが日本語だけで、サーバーが Linux の場合。自分のサーバーの中で動き、キーは要りません。{product} を入れた後に追加するので、今は「次へ」で進んでください。入れ方は最後の画面にあります。',
+  'groq.choice2':
+    '<b>Groq</b> — 日本語以外も話す場合や、サーバーが Mac の場合。クラウドのサービスで、キーが要ります。下の手順で2分ほどで作れます。',
   'groq.whyTitle': 'リングではなく声である理由',
   'groq.why':
     '2つの選択肢から指で選ぶのは、エージェントが2つ用意してくれたときには十分です。ただ実際に言いたいことはたいてい一文で、それを声に出すほうが、グラスのどんな操作より速い。',
@@ -536,8 +559,17 @@ const JA: Table = {
     '貼り付けるのは接続したあと、このセットアップの最後の画面です。このタブを開いたままにするか、スマホから使えるパスワードマネージャーに保存してください。',
   'groq.privacyTitle': '声がどこへ行くか',
   'groq.privacy':
-    'グラスは生の音声をあなたのサーバーへ送り、サーバーは音声と API キーを Groq へ送って文字を受け取ります。{product} の開発者はこの経路に入りません。Groq の保存方針と Zero Data Retention の設定は {dataPolicy} で確認できます。音声を Groq へ送りたくない場合は、この手順を飛ばしてください。音声入力以外の機能は使えます。',
+    'グラスは生の音声をあなたのサーバーへ送ります。Groq の場合、サーバーは音声と API キーを Groq へ送って文字を受け取ります。{product} の開発者はこの経路に入りません。Groq の保存方針と Zero Data Retention の設定は {dataPolicy} で確認できます。Haas の場合、音声はサーバーの外に出ません。自分で用意した文字起こしサーバーも使えます（接続後、最後の画面で設定します）。音声入力を使わずに進めても、ほかの機能は使えます。',
   'groq.dataPolicy': 'GroqCloud のデータ取扱い',
+  'haas.title': 'Haas を選んだ場合',
+  'haas.step1':
+    'tailnet につないだスマホや PC のブラウザで {product} を開きます。URL は <code>{binary} address</code> で表示されます。',
+  'haas.step2':
+    '設定の<b>「音声入力」</b>で<b>「インストール」</b>を押します。ダウンロードは 359 MB、使用中のメモリは約 600 MB です。',
+  'haas.step3':
+    '終わったら、<b>「文字起こし」</b>で <b>Haas</b> を選びます。',
+  'haas.note':
+    'グラスに話した声も Haas で文字になります。アプリの最後の画面には Groq のキーが未設定だと出たままですが、そのままで構いません。言語は「日本語」のままにしてください。',
   'install.title': '{product} を入れる',
   'install.lead':
     'コマンド1つです。終わってもターミナルを開いたままにするか、最後に表示される短いアドレスを控えてください。セットアップの最後にスマホのアプリへ入力します。',

@@ -248,6 +248,23 @@ function hop(label: string, sub: string, wan: boolean, order: number): string {
   return `<div class="net-hop">${wire}<span class="net-label"><b>${label}</b>${sub}</span>${wire}</div>`
 }
 
+/**
+ * Haas is installed from the web UI of a server that is already running, so its
+ * steps close the setup, on whichever last screen the reader gets.
+ */
+function haasCard(): string {
+  return `
+          <div class="wiz-card">
+            <h3>${t('haas.title')}</h3>
+            <ol class="wiz-steps">
+              <li>${t('haas.step1', { product: PRODUCT_NAME, binary: BINARY_NAME })}</li>
+              <li>${t('haas.step2')}</li>
+              <li>${t('haas.step3')}</li>
+            </ol>
+            <p class="wiz-note">${t('haas.note')}</p>
+          </div>`
+}
+
 function screenHtml(id: StepId): { title: string; html: string } {
   const product = PRODUCT_NAME
   const binary = BINARY_NAME
@@ -383,7 +400,7 @@ function screenHtml(id: StepId): { title: string; html: string } {
           <p class="wiz-lead">${t('agent.lead', { product })}</p>
           <div class="wiz-card">
             <h3>${t('agent.claudeTitle')}</h3>
-            ${cmd('npm install -g @anthropic-ai/claude-code')}
+            ${cmd('curl -fsSL https://claude.ai/install.sh | bash')}
             <p class="wiz-note">${t('agent.claudeNote')}</p>
           </div>
           <div class="wiz-card wiz-warn">
@@ -391,6 +408,7 @@ function screenHtml(id: StepId): { title: string; html: string } {
             <p>${t('agent.signIn')}</p>
           </div>
           <p class="wiz-note">${t('agent.others')}</p>
+          <p class="wiz-note">${t('agent.shell')}</p>
         `,
       }
 
@@ -422,6 +440,11 @@ function screenHtml(id: StepId): { title: string; html: string } {
         title: t('groq.title'),
         html: `
           <p class="wiz-lead">${t('groq.lead')}</p>
+          <div class="wiz-card">
+            <h3>${t('groq.chooseTitle')}</h3>
+            <p>${t('groq.choice1', { product })}</p>
+            <p>${t('groq.choice2', { product })}</p>
+          </div>
           <div class="wiz-card">
             <h3>${t('groq.whyTitle')}</h3>
             <p>${t('groq.why')}</p>
@@ -552,6 +575,7 @@ function screenHtml(id: StepId): { title: string; html: string } {
             </ol>
             <p class="wiz-note">${t('done.agentSwitchBack')}</p>
           </div>
+          ${haasCard()}
           ${settingsPanelHtml()}
           <button type="button" class="wiz-ghost wiz-wide" id="wiz-disconnect">${t('done.disconnect')}</button>
         `,
@@ -575,6 +599,7 @@ function screenHtml(id: StepId): { title: string; html: string } {
             <p class="wiz-note">${t('outro.addressGone')}</p>
             ${cmd(`${binary} address`)}
           </div>
+          ${haasCard()}
           ${linkButton(`https://github.com/${REPO}`, `${product} on GitHub`)}
         `,
       }
