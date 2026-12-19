@@ -72,6 +72,16 @@ export function settingsPanelHtml(): string {
         <button type="button" id="screen-off-save" style="${S.btn}">${t('settings.screenOffSave')}</button>
       </div>
       <div id="screen-off-status" style="${S.status}"></div>
+
+      <div id="location-settings" hidden>
+        <span style="${S.label}">${t('settings.location')}</span>
+        <label style="${S.toggle}">
+          <input type="checkbox" id="share-location" />
+          <span>${t('settings.locationToggle')}</span>
+        </label>
+        <p style="${S.sub}">${t('settings.locationHint')}</p>
+        <div id="location-status" style="${S.status}"></div>
+      </div>
     </div>
 
     <div id="stt-settings" style="${S.section}">
@@ -203,9 +213,21 @@ export interface SettingsApi {
     sttEndpointKey?: string | null
     sttProvider?: SttProvider | null
     sttFallback?: 'on' | 'off' | null
+    shareLocation?: boolean | null
   }): Promise<GlassesSettingsView>
   /** What a transcription would send right now (hrdle#255). */
   preview(): Promise<SttRequestPreview>
+}
+
+/** Whether a position has arrived, and when - never where. */
+export function describeLocation(v: Pick<GlassesSettingsView, 'shareLocation' | 'lastLocation'>, now = Date.now()): string {
+  if (!v.shareLocation) return t('settings.locationOff')
+  const last = v.lastLocation
+  if (!last) return t('settings.locationWaiting')
+  const minutes = Math.max(0, Math.floor((now - last.receivedAt) / 60_000))
+  return last.accuracy !== undefined
+    ? t('settings.locationLastAccuracy', { minutes: String(minutes), meters: String(Math.round(last.accuracy)) })
+    : t('settings.locationLast', { minutes: String(minutes) })
 }
 
 export async function wireSettingsPanel(api: SettingsApi): Promise<void> {
@@ -224,6 +246,9 @@ export async function wireSettingsPanel(api: SettingsApi): Promise<void> {
   const screenOffSeconds = el<HTMLInputElement>('screen-off-seconds')
   const screenSection = el('glasses-screen-settings')
   const screenOffStatus = el('screen-off-status')
+  const shareLocation = el<HTMLInputElement>('share-location')
+  const locationSection = el('location-settings')
+  const locationStatus = el('location-status')
   const destination = el('stt-destination')
   const endpointSection = el('stt-custom-settings')
   const providerRow = el('stt-provider-row')
@@ -291,6 +316,11 @@ export async function wireSettingsPanel(api: SettingsApi): Promise<void> {
               : t('settings.screenOffNever')
       }
     }
+
+    // Offered only by a server that can take a position.
+    if (locationSection) locationSection.hidden = v.shareLocation === undefined
+    if (shareLocation) shareLocation.checked = v.shareLocation === true
+    if (locationStatus) locationStatus.textContent = describeLocation(v)
 
     if (providerRow) providerRow.hidden = !v.sttEndpoint
     if (v.sttEndpoint && provider && fallback) {
@@ -409,6 +439,14 @@ export async function wireSettingsPanel(api: SettingsApi): Promise<void> {
       await renderPreview()
     } catch (err) {
       fail(biasStatus, err)
+    }
+  })
+
+  shareLocation?.addEventListener('change', async () => {
+    try {
+      render(await api.put({ shareLocation: shareLocation.checked }))
+    } catch (err) {
+      fail(locationStatus, err)
     }
   })
 
