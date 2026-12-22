@@ -154,7 +154,7 @@ export interface GlassesSettingsView {
     source: 'setting' | 'env' | 'none'
     /** Short name of the target that would be hit right now. */
     destination: string
-    /** Who hears an utterance, in order, by label. Absent from a server older than the order. */
+    /** Who hears an utterance, in order, by label. Older servers may leave it out. */
     route?: string[]
     /** Haas is where speech goes, with the fallback off, and its files have gone: nothing is sent. */
     localGone?: boolean
