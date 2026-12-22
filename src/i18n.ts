@@ -274,7 +274,7 @@ const EN: Table = {
   'done.app': 'Glasses app',
   'done.agentTitle': 'Even AI custom agent',
   'done.agent':
-    'Add {product} to Even AI as a custom agent, and what you say to Even AI goes to the main, whose reply comes back to the glasses.',
+    'Add {product} to Even AI as a custom agent, and what you say to Even AI goes to Main, whose reply comes back to the glasses.',
   'done.agentStep1': 'In the Even app, open Settings (the gear tab), then Even AI, then the agent settings.',
   'done.agentStep2': 'Under adding an agent, tap the + beside the custom agent.',
   'done.agentStep3': 'Give it any name, paste the two values below into URL and Token, and save.',
@@ -344,18 +344,20 @@ const EN: Table = {
   'settings.location': 'Location',
   'settings.locationToggle': 'Send my phone\'s location to Hrdle',
   'settings.locationHint':
-    'When the main conversation needs to know where you are, it asks this app, and your phone\'s position goes to your own server. Nothing is taken until then. This app has to be open on the phone. Only the latest position is kept, and it is sent nowhere else.',
+    'When Main needs to know where you are, it asks this app, and your phone\'s position goes to your own server. Nothing is taken until then. This app has to be open on the phone. Only the latest position is kept, and it is sent nowhere else.',
   'settings.locationOff': 'Off. Nothing is sent, and switching it off forgets the last position.',
   'settings.locationWaiting': 'On. No position has been asked for yet. Keep the app open on the phone, and allow location access when asked.',
   'settings.locationLast': 'On. Last position arrived {minutes} min ago.',
   'settings.locationLastAccuracy': 'On. Last position arrived {minutes} min ago, within {meters} m.',
   'settings.groqTitle': 'Groq',
   'settings.destinationLine': 'Transcription currently goes to {destination}.',
+  'settings.localGone':
+    'Haas\u2019s files are missing on the server, so speech is not being sent anywhere. Install Haas again, choose another, or check \u201cSwitch to a stand-in when it fails\u201d.',
   'settings.provider': 'Transcription provider',
   'settings.providerGroq': 'Groq',
   'settings.providerCustom': 'Custom server',
   'settings.providerLocal': 'Haas',
-  'settings.fallbackToggle': 'Switch to the other one when it fails',
+  'settings.fallbackToggle': 'Switch to a stand-in when it fails',
   'settings.endpoint': 'Custom transcription server',
   'settings.endpointHint':
     'An OpenAI-shaped endpoint (a local Whisper, for example), used when the provider above says so. Audio goes wherever this points.',
@@ -622,7 +624,7 @@ const JA: Table = {
   'done.app': 'グラスアプリ',
   'done.agentTitle': 'Even AI カスタムエージェント',
   'done.agent':
-    '{product} を Even AI のカスタムエージェントとして追加すると、Even AI に話しかけた内容がメインに届き、メインの返答がグラスに返ります。',
+    '{product} を Even AI のカスタムエージェントとして追加すると、Even AI に話しかけた内容が Main に届き、Main の返答がグラスに返ります。',
   'done.agentStep1': 'Even アプリの「設定」（歯車のタブ）から「Even AI」を開き、「一般」の「エージェント設定」を開きます。',
   'done.agentStep2': '「エージェントを追加」の「カスタムエージェント」の ＋ をタップします。',
   'done.agentStep3': 'エージェント名は自由です（例: {product}）。「URL」と「Token」に下の2つを貼り付けて「保存」します。',
@@ -692,18 +694,20 @@ const JA: Table = {
   'settings.location': '現在地',
   'settings.locationToggle': 'スマホの現在地を Hrdle に送る',
   'settings.locationHint':
-    'メインが居場所を知る必要があるときだけ、このアプリに問い合わせ、スマホの位置を自分のサーバーに送ります。それまでは位置を取りません。スマホでこのアプリが開いている必要があります。保持するのは最新の1件だけで、ほかへは送りません。',
+    'Main が居場所を知る必要があるときだけ、このアプリに問い合わせ、スマホの位置を自分のサーバーに送ります。それまでは位置を取りません。スマホでこのアプリが開いている必要があります。保持するのは最新の1件だけで、ほかへは送りません。',
   'settings.locationOff': 'オフです。何も送らず、オフにすると最後の位置も消えます。',
   'settings.locationWaiting': 'オンです。まだ位置を問い合わせていません。スマホでアプリを開いておき、位置情報の許可を求められたら許可してください。',
   'settings.locationLast': 'オンです。最後の位置は {minutes} 分前に届きました。',
   'settings.locationLastAccuracy': 'オンです。最後の位置は {minutes} 分前に届きました（誤差 {meters} m）。',
   'settings.groqTitle': 'Groq',
   'settings.destinationLine': '現在の文字起こしの送り先: {destination}',
+  'settings.localGone':
+    'サーバーで Haas のファイルが見つからないため、音声を送っていません。Haas をインストールし直すか、別の送り先を選ぶか、「失敗したら予備に切り替える」にチェックしてください。',
   'settings.provider': '文字起こしの送り先',
   'settings.providerGroq': 'Groq',
   'settings.providerCustom': 'カスタムサーバー',
   'settings.providerLocal': 'Haas',
-  'settings.fallbackToggle': '選んだ先がダメな時はもう一方に切り替える',
+  'settings.fallbackToggle': '失敗したら予備に切り替える',
   'settings.endpoint': 'カスタム文字起こしサーバー',
   'settings.endpointHint':
     'OpenAI 互換のエンドポイント (ローカルの Whisper 等)。上の「文字起こしの送り先」でこちらを選んだ時に使われます。音声はここで指定した先に送られます。',
