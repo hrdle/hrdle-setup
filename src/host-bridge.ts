@@ -130,6 +130,11 @@ export interface GlassesSettingsView {
    */
   screenOffSeconds?: number
   screenOffSecondsSource?: 'setting' | 'default'
+  /** Whether the glasses app sends the phone's position. Absent on a server
+   *  that cannot take one; the row hides with it. */
+  shareLocation?: boolean
+  /** When the last position arrived, never where it was. */
+  lastLocation?: { receivedAt: number; accuracy?: number } | null
   /** Where transcription goes when it is not Groq, and where that was decided.
    *  Absent on a server from before the feature; the section hides with it. */
   sttEndpoint?: {
