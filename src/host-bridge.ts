@@ -85,7 +85,9 @@ export interface SettingsPatch {
   screenOffSeconds?: number | null
   sttEndpointUrl?: string | null
   sttEndpointModel?: string | null
+  /** Only for a server older than the order, which reads it as the first. */
   sttProvider?: SttProvider | null
+  sttOrder?: SttProvider[]
   sttFallback?: 'on' | 'off' | null
 }
 
@@ -140,16 +142,22 @@ export interface GlassesSettingsView {
   sttEndpoint?: {
     url: string | null
     model: string | null
-    /** Which transcriber speech goes to first. */
+    /** The first transcriber in the order. */
     provider: SttProvider
+    /** Every transcriber in the order tried. Absent from a server older than the order. */
+    order?: SttProvider[]
     /** What can be chosen. Absent from a server older than the local engine. */
     providers?: SttProvider[]
     providerSource: 'setting' | 'default'
-    /** Whether the other transcriber is the escape when the chosen one fails. */
+    /** Whether an utterance goes on down the order when the first fails. */
     fallback: boolean
     source: 'setting' | 'env' | 'none'
     /** Short name of the target that would be hit right now. */
     destination: string
+    /** Who hears an utterance, in order, by label. Older servers may leave it out. */
+    route?: string[]
+    /** Haas is where speech goes, with the fallback off, and its files have gone: nothing is sent. */
+    localGone?: boolean
   }
 }
 

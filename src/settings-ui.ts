@@ -211,7 +211,9 @@ export interface SettingsApi {
     sttEndpointUrl?: string | null
     sttEndpointModel?: string | null
     sttEndpointKey?: string | null
+    /** Only for a server older than the order, which reads it as the first. */
     sttProvider?: SttProvider | null
+    sttOrder?: SttProvider[]
     sttFallback?: 'on' | 'off' | null
     shareLocation?: boolean | null
   }): Promise<GlassesSettingsView>
@@ -327,17 +329,25 @@ export async function wireSettingsPanel(api: SettingsApi): Promise<void> {
       // Offered only by a server that has its own engine installed.
       const local = provider.querySelector<HTMLOptionElement>('option[value="local"]')
       if (local) {
-        local.hidden = local.disabled = !v.sttEndpoint.providers?.includes('local')
+        // Kept while it is first: an engine whose files have gone is still the
+        // choice, and a select with nothing selected says nothing.
+        local.hidden = local.disabled =
+          !v.sttEndpoint.providers?.includes('local') && v.sttEndpoint.provider !== 'local'
       }
       provider.value = v.sttEndpoint.provider
       fallback.checked = v.sttEndpoint.fallback
-      // Speech kept on the server has nowhere else to go.
-      fallback.disabled = v.sttEndpoint.provider === 'local'
+      // A server older than the order never hands Haas's speech on.
+      fallback.disabled = !v.sttEndpoint.order && v.sttEndpoint.provider === 'local'
     }
     if (destination) {
-      destination.textContent = v.sttEndpoint
-        ? t('settings.destinationLine', { destination: v.sttEndpoint.destination })
-        : ''
+      const route = v.sttEndpoint?.route ?? []
+      destination.textContent = !v.sttEndpoint
+        ? ''
+        : v.sttEndpoint.localGone
+          ? t('settings.localGone')
+          : t('settings.destinationLine', {
+              destination: route.length > 1 ? route.join(' → ') : v.sttEndpoint.destination,
+            })
     }
 
     if (endpointSection) endpointSection.hidden = !v.sttEndpoint
@@ -471,7 +481,15 @@ export async function wireSettingsPanel(api: SettingsApi): Promise<void> {
 
   provider?.addEventListener('change', async () => {
     try {
-      render(await api.put({ sttProvider: provider.value as SttProvider }))
+      const first = provider.value as SttProvider
+      const order = current?.sttEndpoint?.order
+      // To a newer server `sttProvider` is an older screen's choice, which
+      // turns the fallback off for Haas.
+      render(
+        await api.put(
+          order ? { sttOrder: [first, ...order.filter((p) => p !== first)] } : { sttProvider: first },
+        ),
+      )
       await renderPreview()
     } catch (err) {
       fail(destination, err)
