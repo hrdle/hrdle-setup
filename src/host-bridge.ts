@@ -83,6 +83,7 @@ export interface SettingsPatch {
   sttBias?: 'on' | 'off' | null
   sttModel?: string | null
   screenOffSeconds?: number | null
+  exitIdleSeconds?: number | null
   sttEndpointUrl?: string | null
   sttEndpointModel?: string | null
   /** Only for a server older than the order, which reads it as the first. */
@@ -132,6 +133,9 @@ export interface GlassesSettingsView {
    */
   screenOffSeconds?: number
   screenOffSecondsSource?: 'setting' | 'default'
+  /** Seconds without a gesture before the glasses app closes; `0` = never.
+   *  Absent from a server that cannot store it. */
+  exitIdleSeconds?: number
   /** Whether the glasses app sends the phone's position. Absent on a server
    *  that cannot take one; the row hides with it. */
   shareLocation?: boolean
