@@ -73,6 +73,16 @@ export function settingsPanelHtml(): string {
       </div>
       <div id="screen-off-status" style="${S.status}"></div>
 
+      <div id="exit-idle-settings" hidden>
+        <label style="${S.label}" for="exit-idle-seconds">${t('settings.exitIdle')}</label>
+        <p style="${S.sub}">${t('settings.exitIdleHint')}</p>
+        <input id="exit-idle-seconds" type="number" inputmode="numeric" min="0" max="3600" step="1" style="${S.input}" />
+        <div style="${S.row}">
+          <button type="button" id="exit-idle-save" style="${S.btn}">${t('settings.screenOffSave')}</button>
+        </div>
+        <div id="exit-idle-status" style="${S.status}"></div>
+      </div>
+
       <div id="location-settings" hidden>
         <span style="${S.label}">${t('settings.location')}</span>
         <label style="${S.toggle}">
@@ -208,6 +218,7 @@ export interface SettingsApi {
     sttBias?: 'on' | 'off' | null
     sttModel?: string | null
     screenOffSeconds?: number | null
+    exitIdleSeconds?: number | null
     sttEndpointUrl?: string | null
     sttEndpointModel?: string | null
     sttEndpointKey?: string | null
@@ -248,6 +259,9 @@ export async function wireSettingsPanel(api: SettingsApi): Promise<void> {
   const screenOffSeconds = el<HTMLInputElement>('screen-off-seconds')
   const screenSection = el('glasses-screen-settings')
   const screenOffStatus = el('screen-off-status')
+  const exitIdle = el<HTMLInputElement>('exit-idle-seconds')
+  const exitIdleSection = el('exit-idle-settings')
+  const exitIdleStatus = el('exit-idle-status')
   const shareLocation = el<HTMLInputElement>('share-location')
   const locationSection = el('location-settings')
   const locationStatus = el('location-status')
@@ -323,6 +337,14 @@ export async function wireSettingsPanel(api: SettingsApi): Promise<void> {
     if (locationSection) locationSection.hidden = v.shareLocation === undefined
     if (shareLocation) shareLocation.checked = v.shareLocation === true
     if (locationStatus) locationStatus.textContent = describeLocation(v)
+
+    if (exitIdleSection) exitIdleSection.hidden = v.exitIdleSeconds === undefined
+    if (exitIdle) exitIdle.value = String(v.exitIdleSeconds ?? 0)
+    if (exitIdleStatus) {
+      exitIdleStatus.textContent = v.exitIdleSeconds
+        ? t('settings.exitIdleOn', { seconds: String(v.exitIdleSeconds) })
+        : t('settings.exitIdleOff')
+    }
 
     if (providerRow) providerRow.hidden = !v.sttEndpoint
     if (v.sttEndpoint && provider && fallback) {
@@ -476,6 +498,21 @@ export async function wireSettingsPanel(api: SettingsApi): Promise<void> {
       if (screenOffStatus) screenOffStatus.textContent = t('settings.screenOffSaved')
     } catch (err) {
       fail(screenOffStatus, err)
+    }
+  })
+
+  el('exit-idle-save')?.addEventListener('click', async () => {
+    const raw = exitIdle?.value.trim() ?? ''
+    const seconds = Number(raw)
+    if (raw === '' || !Number.isInteger(seconds) || seconds > 3600 || (seconds !== 0 && seconds < 60)) {
+      if (exitIdleStatus) exitIdleStatus.textContent = t('settings.exitIdleInvalid')
+      return
+    }
+    try {
+      render(await api.put({ exitIdleSeconds: seconds }))
+      if (exitIdleStatus) exitIdleStatus.textContent = t('settings.exitIdleSaved')
+    } catch (err) {
+      fail(exitIdleStatus, err)
     }
   })
 
